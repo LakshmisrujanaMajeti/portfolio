@@ -1,11 +1,17 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   build: {
-    target: "es2022",
-    cssMinify: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'motion-vendor': ['framer-motion'],
+          'scroll-vendor': ['lenis'],
+          'icons-vendor': ['lucide-react'],
+        },
+      },
+    },
   },
 });

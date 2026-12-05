@@ -1,65 +1,60 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <title>Majeti Lakshmi Srujana — Software Engineer &amp; Full-Stack Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Majeti Lakshmi Srujana — Software Developer (Full-Stack &amp; Generative AI)</title>
     <meta
       name="description"
-      content="Portfolio of Majeti Lakshmi Srujana — Software Engineer and Full-Stack Developer specialising in React, Python, FastAPI and Generative AI. Building intelligent applications and engineering real-world solutions."
+      content="Portfolio of Majeti Lakshmi Srujana, a Software Developer specializing in Full-Stack Engineering (Python, FastAPI, React.js, Node.js) and Generative AI (LangChain, RAG, LLMs)."
     />
     <meta name="author" content="Majeti Lakshmi Srujana" />
     <meta name="theme-color" content="#06070b" />
-    <meta name="color-scheme" content="dark" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Majeti Lakshmi Srujana — Software Engineer &amp; Full-Stack Developer" />
+    <!-- Open Graph -->
+    <meta property="og:title" content="Majeti Lakshmi Srujana — Software Developer" />
     <meta
       property="og:description"
-      content="Building intelligent applications. Engineering real-world solutions. Full-stack development, Generative AI and enterprise application experience."
+      content="Full-Stack & Generative AI Engineer building intelligent applications and scalable enterprise platforms."
     />
-    <meta property="og:site_name" content="Majeti Lakshmi Srujana" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Majeti Lakshmi Srujana — Software Engineer" />
+    <meta name="twitter:title" content="Majeti Lakshmi Srujana — Software Developer" />
     <meta
       name="twitter:description"
-      content="Full-Stack Developer and Generative AI enthusiast building scalable, intelligent applications."
+      content="Full-Stack & Generative AI Engineer building intelligent applications and scalable enterprise platforms."
     />
 
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fonts: Inter, Manrope (Display), JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Majeti Lakshmi Srujana",
-        "jobTitle": "Software Engineer",
-        "description": "Software Engineer and Full-Stack Developer working across React.js, Python, FastAPI and Generative AI.",
-        "email": "mailto:majeti.srujana99@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Rajamahendravaram",
-          "addressCountry": "India"
-        },
-        "knowsAbout": [
-          "Full-Stack Development",
-          "Generative AI",
-          "Retrieval-Augmented Generation",
-          "React.js",
-          "Python",
-          "FastAPI"
-        ]
-      }
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var root = document.documentElement;
+          if (stored === 'light') {
+            root.classList.remove('dark');
+          } else {
+            root.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
     </script>
   </head>
-  <body>
+  <body class="bg-[#F7F8FC] text-[#0E1320] dark:bg-[#06070b] dark:text-[#e9edf7] antialiased selection:bg-[#5b8cff]/30 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

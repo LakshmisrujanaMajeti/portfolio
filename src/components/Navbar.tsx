@@ -1,186 +1,185 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { navItems, profile } from "../data/portfolio";
-import { useActiveSection } from "../hooks/useActiveSection";
-import { EASE } from "../lib/motion";
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Command, Menu, Moon, Sun, X } from 'lucide-react';
+import { NAV_LINKS } from '../data/data';
+import { ThemeMode } from '../hooks/useTheme';
+import { Magnetic } from './ui/Magnetic';
+import { ScrambleSlideText } from './ui/KineticText';
 
-const SECTION_IDS = navItems.map((item) => item.id);
+interface NavbarProps {
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+  onOpenCommandPalette: () => void;
+}
 
-export function Navbar() {
+export function Navbar({
+  theme,
+  onToggleTheme,
+  onOpenCommandPalette,
+}: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const active = useActiveSection(SECTION_IDS);
-  const reduce = useReducedMotion();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", onKey);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
   return (
-    <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled || open
-            ? "border-b border-line/70 bg-base/75 backdrop-blur-xl supports-[backdrop-filter]:bg-base/60"
-            : "border-b border-transparent bg-transparent"
-        }`}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-black/10 bg-[#F7F8FC]/80 backdrop-blur-xl dark:border-[#1c2130]/75 dark:bg-[#06070b]/75'
+          : 'border-b border-transparent bg-transparent'
+      }`}
+    >
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex h-[72px] w-full max-w-6xl items-center justify-between px-6 sm:px-8"
       >
-        <nav
-          aria-label="Primary"
-          className="mx-auto flex h-[72px] w-full max-w-6xl items-center justify-between gap-4 px-6 sm:px-8"
-        >
+        <Magnetic strength={0.2}>
           <a
-            href="#home"
-            className="group flex items-center gap-2 text-[15px] font-semibold tracking-tight text-ink"
-            aria-label={`${profile.name} — back to top`}
+            href="#hero"
+            data-cursor="Top"
+            className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#0E1320] dark:text-[#e9edf7]"
           >
-            <span className="relative grid h-8 w-8 place-items-center rounded-lg border border-line bg-white/[0.04] text-[11px] font-bold tracking-tight text-ink transition-colors duration-300 group-hover:border-accent/50">
-              <span className="gradient-text">{profile.initials}</span>
-              <span className="absolute -inset-px rounded-lg bg-gradient-to-br from-accent/20 to-violet/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/10 bg-black/[0.04] font-display text-xs font-bold dark:border-[#1c2130] dark:bg-white/[0.04]">
+              <span className="gradient-text">MLS</span>
             </span>
-            <span className="hidden sm:inline">Srujana</span>
-            <span className="-ml-1.5 text-accent">.</span>
+            <span className="font-display text-[15px] font-semibold">
+              Srujana<span className="text-[#5b8cff]">.</span>
+            </span>
           </a>
+        </Magnetic>
 
-          <ul className="hidden items-center gap-0.5 lg:flex">
-            {navItems.map((item) => {
-              const isActive = active === item.id;
-              return (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={isActive ? "page" : undefined}
-                    className="group relative block rounded-md px-3.5 py-2 text-[13.5px] font-medium transition-colors duration-300"
-                  >
-                    <span
-                      className={
-                        isActive ? "text-ink" : "text-muted group-hover:text-ink"
-                      }
-                    >
-                      {item.label}
-                    </span>
-                    <span
-                      aria-hidden
-                      className={`absolute inset-x-3 -bottom-px h-px origin-left bg-gradient-to-r from-accent via-violet to-transparent transition-transform duration-300 ${
-                        isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                      }`}
-                    />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+        {/* Center Links */}
+        <ul className="hidden items-center gap-1 lg:flex">
+          <li>
+            <Magnetic strength={0.16}>
+              <a
+                href="#hero"
+                data-cursor="Go"
+                className="group relative inline-flex px-3 py-2 text-[13.5px] font-medium text-slate-600 transition-colors hover:text-[#0E1320] dark:text-[#99a1b6] dark:hover:text-[#e9edf7]"
+              >
+                <ScrambleSlideText text="Home" scramble />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 bottom-1 left-3 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-[#5b8cff] via-[#8b5cf6] to-transparent transition-transform duration-300 ease-out group-hover:scale-x-100"
+                />
+              </a>
+            </Magnetic>
+          </li>
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <Magnetic strength={0.16}>
+                <a
+                  href={link.href}
+                  data-cursor="Go"
+                  className="group relative inline-flex px-3 py-2 text-[13.5px] font-medium text-slate-600 transition-colors hover:text-[#0E1320] dark:text-[#99a1b6] dark:hover:text-[#e9edf7]"
+                >
+                  <ScrambleSlideText text={link.label} scramble />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 bottom-1 left-3 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-[#5b8cff] via-[#8b5cf6] to-transparent transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  />
+                </a>
+              </Magnetic>
+            </li>
+          ))}
+        </ul>
 
-          <div className="flex items-center gap-2">
-            <a
-              href="#contact"
-              className="hidden items-center gap-1.5 rounded-full border border-line bg-white/[0.04] px-4 py-2 text-[13px] font-medium text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-white/[0.07] lg:inline-flex"
-            >
-              Let&apos;s talk
-              <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden />
-            </a>
-
+        <div className="flex items-center gap-2">
+          <Magnetic strength={0.18}>
             <button
               type="button"
-              onClick={() => setOpen((value) => !value)}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
-              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white/[0.04] text-ink transition-colors hover:border-white/25 lg:hidden"
+              onClick={onOpenCommandPalette}
+              aria-label="Open quick command palette"
+              data-cursor="Search"
+              className="hidden h-9 items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.03] px-3 text-xs font-medium text-slate-600 transition-colors hover:border-[#5b8cff]/50 hover:text-[#0E1320] sm:inline-flex dark:border-[#1c2130] dark:bg-white/[0.03] dark:text-[#99a1b6] dark:hover:text-[#e9edf7]"
             >
-              {open ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+              <Command className="h-3.5 w-3.5 text-[#5b8cff]" />
+              <span className="font-mono text-[11px]">K</span>
             </button>
-          </div>
-        </nav>
-      </header>
+          </Magnetic>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            className="fixed inset-0 z-40 flex flex-col bg-base/92 px-6 pt-[92px] pb-10 backdrop-blur-2xl lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
-          >
-            <motion.ul
-              className="flex flex-col gap-1"
-              initial="hidden"
-              animate="show"
-              variants={{
-                hidden: {},
-                show: { transition: { staggerChildren: reduce ? 0 : 0.055, delayChildren: 0.06 } },
-              }}
+          <Magnetic strength={0.22}>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              aria-pressed={theme === 'light'}
+              data-cursor={theme === 'dark' ? 'Light' : 'Dark'}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-black/[0.03] text-slate-700 transition-colors hover:border-[#5b8cff]/50 dark:border-[#1c2130] dark:bg-white/[0.03] dark:text-[#e9edf7]"
             >
-              {navItems.map((item, index) => (
-                <motion.li
-                  key={item.id}
-                  variants={{
-                    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 18 },
-                    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
-                  }}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  initial={{ rotate: -45, opacity: 0, scale: 0.7 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: 45, opacity: 0, scale: 0.7 }}
+                  transition={{ duration: 0.2 }}
                 >
-                  <a
-                    href={`#${item.id}`}
-                    onClick={() => setOpen(false)}
-                    aria-current={active === item.id ? "page" : undefined}
-                    className="group flex items-baseline justify-between border-b border-line/60 py-4"
-                  >
-                    <span
-                      className={`font-display text-[26px] font-semibold tracking-tight transition-colors ${
-                        active === item.id ? "text-ink" : "text-muted group-hover:text-ink"
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                    <span className="font-mono text-[11px] text-faint">
-                      0{index + 1}
-                    </span>
-                  </a>
-                </motion.li>
-              ))}
-            </motion.ul>
+                  {theme === 'dark' ? (
+                    <Sun className="h-4 w-4 text-[#22d3ee]" />
+                  ) : (
+                    <Moon className="h-4 w-4 text-[#5b8cff]" />
+                  )}
+                </motion.span>
+              </AnimatePresence>
+            </button>
+          </Magnetic>
 
-            <motion.div
-              className="mt-auto pt-10"
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reduce ? 0 : 0.4, duration: 0.5, ease: EASE }}
+          <Magnetic strength={0.18}>
+            <a
+              href="#contact"
+              data-cursor="Mail"
+              className="hidden items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.04] px-4 py-2 text-[13px] font-medium text-[#0E1320] transition-all hover:border-[#5b8cff]/50 sm:inline-flex dark:border-[#1c2130] dark:bg-white/[0.04] dark:text-[#e9edf7] dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-faint">
-                {profile.availability}
-              </p>
-              <a
-                href={`mailto:${profile.email}`}
-                className="mt-3 inline-block text-sm text-ink underline decoration-accent/40 decoration-1 underline-offset-4"
-              >
-                {profile.email}
-              </a>
-            </motion.div>
+              Let&apos;s talk
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#5b8cff]" />
+            </a>
+          </Magnetic>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-black/[0.03] text-slate-700 lg:hidden dark:border-[#1c2130] dark:bg-white/[0.03] dark:text-[#e9edf7]"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen ? (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="panel mx-4 mt-2 rounded-2xl p-4 shadow-2xl lg:hidden"
+          >
+            <ul className="flex flex-col gap-1">
+              {[{ label: 'Home', href: '#hero' }, ...NAV_LINKS].map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="block rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-black/5 dark:text-[#e9edf7] dark:hover:bg-white/5"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
-    </>
+    </header>
   );
 }
