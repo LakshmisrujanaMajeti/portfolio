@@ -354,16 +354,6 @@ function ProjectTiltCard({
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        onClick={onInspect}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onInspect();
-          }
-        }}
-        data-cursor="View"
         style={{
           transform: enableRichHover
             ? `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`
@@ -376,7 +366,7 @@ function ProjectTiltCard({
               ? `radial-gradient(320px circle at ${tilt.mx}px ${tilt.my}px, rgba(34, 211, 238, 0.6), rgba(139, 92, 246, 0.25) 45%, transparent 78%)`
               : undefined,
         }}
-        className="group relative h-full cursor-pointer rounded-2xl p-[1px] will-change-transform"
+        className="group relative h-full rounded-2xl p-[1px] will-change-transform"
       >
         <div className="glass-card relative flex h-full flex-col overflow-hidden rounded-[15px]">
           {enableRichHover && tilt.active ? (
@@ -389,7 +379,13 @@ function ProjectTiltCard({
             />
           ) : null}
 
-          <div className="relative h-[220px] w-full overflow-hidden border-b border-black/10 bg-[#070a11] sm:h-[235px] dark:border-[#1c2130]">
+          <button
+            type="button"
+            onClick={onInspect}
+            aria-label={`Inspect ${project.title} details`}
+            data-cursor="View"
+            className="relative block h-[220px] w-full cursor-pointer overflow-hidden border-b border-black/10 bg-[#070a11] text-left sm:h-[235px] dark:border-[#1c2130]"
+          >
             <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]">
               <ProjectPreviewScene projectId={project.id} />
             </div>
@@ -408,13 +404,18 @@ function ProjectTiltCard({
               <Eye className="h-3 w-3 text-[#22d3ee]" />
               Inspect
             </span>
-          </div>
+          </button>
 
           <div className="relative z-10 flex flex-1 flex-col justify-between p-5 sm:p-6">
             <div>
-              <h3 className="font-display text-lg font-semibold text-[#0E0E14] transition-colors group-hover:text-violet-600 dark:text-[#F4F4F8] dark:group-hover:text-cyan-300">
+              <button
+                type="button"
+                onClick={onInspect}
+                data-cursor="View"
+                className="text-left font-display text-lg font-semibold text-[#0E0E14] transition-colors hover:text-violet-600 dark:text-[#F4F4F8] dark:hover:text-cyan-300"
+              >
                 {project.title}
-              </h3>
+              </button>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 {project.description}
               </p>
@@ -433,7 +434,7 @@ function ProjectTiltCard({
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-black/10 pt-4 dark:border-white/10">
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2.5">
                   <a
                     href={project.githubUrl || '#repo-pending'}
                     target={project.githubUrl ? '_blank' : undefined}
@@ -445,10 +446,10 @@ function ProjectTiltCard({
                         : `${project.title} GitHub repository pending`
                     }
                     data-cursor="Open"
-                    className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                       project.githubUrl
-                        ? 'text-slate-700 hover:text-[#5b8cff] dark:text-slate-200 dark:hover:text-[#22d3ee]'
-                        : 'text-slate-400 dark:text-slate-500'
+                        ? 'border-black/10 bg-black/[0.03] text-slate-700 hover:border-[#5b8cff]/50 hover:text-[#5b8cff] dark:border-[#1c2130] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#22d3ee]'
+                        : 'border-black/5 text-slate-400 dark:border-white/5 dark:text-slate-500'
                     }`}
                   >
                     <Github className="h-3.5 w-3.5" />
@@ -463,7 +464,7 @@ function ProjectTiltCard({
                       onClick={(e) => onLinkClick(e, project, 'Live')}
                       aria-label={`Open ${project.title} live site`}
                       data-cursor="Open"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#5b8cff] transition-colors hover:text-[#22d3ee]"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#5b8cff]/35 bg-[#5b8cff]/10 px-3 py-1.5 text-xs font-medium text-[#5b8cff] transition-colors hover:border-[#22d3ee]/60 hover:text-[#22d3ee]"
                     >
                       Live
                       <ArrowUpRight className="h-3.5 w-3.5" />
