@@ -35,9 +35,8 @@ export interface ProjectItem {
   description: string;
   tech: string[];
   previewImage: string;
-  githubUrl: string;
-  liveUrl: string;
-  isPlaceholderLinks: boolean;
+  githubUrl?: string;
+  liveUrl?: string;
 }
 
 export interface CertificationItem {
@@ -290,9 +289,7 @@ export const PROJECTS: ProjectItem[] = [
       'AI Document Q&A system built to ground answers strictly in source documents, significantly reducing hallucination during knowledge retrieval.',
     tech: ['Python', 'SQL', 'LangChain', 'RAG'],
     previewImage: '/previews/docassist.svg',
-    githubUrl: '#placeholder-github-docassist',
-    liveUrl: '#placeholder-live-docassist',
-    isPlaceholderLinks: true,
+    githubUrl: 'https://github.com/LakshmisrujanaMajeti/DocAssist',
   },
   {
     id: 'intervai',
@@ -303,9 +300,7 @@ export const PROJECTS: ProjectItem[] = [
       'Voice Interview Evaluation platform that analyzes spoken responses and scores clarity, grammar, and confidence with visual feedback dashboards.',
     tech: ['Python', 'NLP', 'ML'],
     previewImage: '/previews/intervai.svg',
-    githubUrl: '#placeholder-github-intervai',
-    liveUrl: '#placeholder-live-intervai',
-    isPlaceholderLinks: true,
+    githubUrl: 'https://github.com/LakshmisrujanaMajeti/InterviewML',
   },
   {
     id: 'github-zen',
@@ -316,9 +311,7 @@ export const PROJECTS: ProjectItem[] = [
       'Repository Management Platform featuring GitHub OAuth sign-in, fast repository listing, pull request inspection, and inline commenting.',
     tech: ['React.js', 'FastAPI', 'GitHub OAuth', 'TanStack Query'],
     previewImage: '/previews/github-zen.svg',
-    githubUrl: '#placeholder-github-zen',
-    liveUrl: '#placeholder-live-zen',
-    isPlaceholderLinks: true,
+    githubUrl: 'https://github.com/LakshmisrujanaMajeti/github-zen',
   },
   {
     id: 'smart-school',
@@ -329,9 +322,8 @@ export const PROJECTS: ProjectItem[] = [
       'Multi-tenant SaaS platform spanning K-12 to higher education with 17 granular RBAC roles and an integrated smart-wallet campus ID system.',
     tech: ['React.js', 'FastAPI', 'MySQL', 'RBAC', 'Digital Wallet'],
     previewImage: '/previews/smart-school.svg',
-    githubUrl: '#placeholder-github-smart-school',
-    liveUrl: '#placeholder-live-smart-school',
-    isPlaceholderLinks: true,
+    githubUrl:
+      'https://github.com/LakshmisrujanaMajeti/Smart-school-management-system',
   },
   {
     id: 'civil-supplies',
@@ -342,9 +334,6 @@ export const PROJECTS: ProjectItem[] = [
       'Real-time monitoring and operational control dashboard engineered for tracking civil supplies workflows and live status telemetry.',
     tech: ['React.js', 'FastAPI', 'MySQL'],
     previewImage: '/previews/civil-supplies.svg',
-    githubUrl: '#placeholder-github-civil-supplies',
-    liveUrl: '#placeholder-live-civil-supplies',
-    isPlaceholderLinks: true,
   },
   {
     id: 'zoop-band',
@@ -355,9 +344,6 @@ export const PROJECTS: ProjectItem[] = [
       'Wearable companion web platform integrating IoT and Bluetooth device connectivity for synced telemetry and user management.',
     tech: ['React.js', 'Node.js', 'MongoDB', 'IoT / Bluetooth'],
     previewImage: '/previews/zoop-band.svg',
-    githubUrl: '#placeholder-github-zoop-band',
-    liveUrl: '#placeholder-live-zoop-band',
-    isPlaceholderLinks: true,
   },
   {
     id: 'nexus-play',
@@ -368,9 +354,7 @@ export const PROJECTS: ProjectItem[] = [
       'TV news and media streaming web application backed by structured content pipelines and responsive playback views.',
     tech: ['React.js', 'Node.js', 'MongoDB'],
     previewImage: '/previews/nexus-play.svg',
-    githubUrl: '#placeholder-github-nexus-play',
-    liveUrl: '#placeholder-live-nexus-play',
-    isPlaceholderLinks: true,
+    githubUrl: 'https://github.com/LakshmisrujanaMajeti/Nexus',
   },
   {
     id: 'event-mgmt',
@@ -381,9 +365,6 @@ export const PROJECTS: ProjectItem[] = [
       'End-to-end event planning and coordination application handling scheduling, registrations, and operational workflows.',
     tech: ['React.js', 'FastAPI', 'MySQL'],
     previewImage: '/previews/event-mgmt.svg',
-    githubUrl: '#placeholder-github-event-mgmt',
-    liveUrl: '#placeholder-live-event-mgmt',
-    isPlaceholderLinks: true,
   },
   {
     id: 'online-attendance',
@@ -394,9 +375,6 @@ export const PROJECTS: ProjectItem[] = [
       'Web-based attendance management system built for structured tracking, reporting, and administrative oversight.',
     tech: ['React.js', 'FastAPI', 'MySQL'],
     previewImage: '/previews/attendance.svg',
-    githubUrl: '#placeholder-github-attendance',
-    liveUrl: '#placeholder-live-attendance',
-    isPlaceholderLinks: true,
   },
   {
     id: 'recruitment-exam',
@@ -404,12 +382,10 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Full-Stack',
     scope: 'Quantex Product',
     description:
-      'Online assessment and recruitment examination portal supporting structured test delivery and candidate evaluation.',
+      'Online assessment and recruitment examination portal supporting candidate registration, timed exams, automatic evaluation, and result management.',
     tech: ['React.js', 'FastAPI', 'MySQL'],
     previewImage: '/previews/recruitment-exam.svg',
-    githubUrl: '#placeholder-github-recruitment',
-    liveUrl: '#placeholder-live-recruitment',
-    isPlaceholderLinks: true,
+    liveUrl: 'https://contest.cognitoinsights.tech/',
   },
 ];
 

@@ -48,12 +48,13 @@ export function ProjectsSection({ onPlaceholderNotice }: ProjectsSectionProps) {
     kind: 'GitHub' | 'Live'
   ) => {
     e.stopPropagation();
-    if (project.isPlaceholderLinks) {
+    const targetUrl = kind === 'GitHub' ? project.githubUrl : project.liveUrl;
+    if (!targetUrl) {
       e.preventDefault();
       onPlaceholderNotice(
-        `${project.title} ${kind} link is a placeholder — update ${
-          kind === 'GitHub' ? 'githubUrl' : 'liveUrl'
-        } in src/data/data.ts.`
+        kind === 'GitHub'
+          ? `${project.title} repository is private or not yet linked in src/data/data.ts.`
+          : `${project.title} live URL is not yet linked in src/data/data.ts.`
       );
     }
   };
@@ -242,30 +243,41 @@ export function ProjectsSection({ onPlaceholderNotice }: ProjectsSectionProps) {
 
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-5 dark:border-white/10">
                   <div className="flex items-center gap-3">
-                    <a
-                      href={selectedProject.githubUrl}
-                      onClick={(e) =>
-                        handleProjectLink(e, selectedProject, 'GitHub')
-                      }
-                      className="glass-card inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-slate-700 hover:border-cyan-400/50 dark:text-slate-200"
-                    >
-                      <Github className="h-3.5 w-3.5" />
-                      View Source
-                    </a>
-                    <a
-                      href={selectedProject.liveUrl}
-                      onClick={(e) =>
-                        handleProjectLink(e, selectedProject, 'Live')
-                      }
-                      className="inline-flex items-center gap-1.5 rounded-full bg-accent-gradient px-4 py-2 text-xs font-medium text-white shadow-md shadow-violet-500/20"
-                    >
-                      Live Demo
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    {selectedProject.githubUrl ? (
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) =>
+                          handleProjectLink(e, selectedProject, 'GitHub')
+                        }
+                        className="glass-card inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-slate-700 hover:border-cyan-400/50 dark:text-slate-200"
+                      >
+                        <Github className="h-3.5 w-3.5" />
+                        View on GitHub
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3.5 py-2 font-mono text-[11px] text-slate-400 dark:border-white/10">
+                        <Github className="h-3.5 w-3.5" />
+                        Private Repo
+                      </span>
+                    )}
+
+                    {selectedProject.liveUrl ? (
+                      <a
+                        href={selectedProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) =>
+                          handleProjectLink(e, selectedProject, 'Live')
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-full bg-accent-gradient px-4 py-2 text-xs font-medium text-white shadow-md shadow-violet-500/20"
+                      >
+                        Live Demo
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    ) : null}
                   </div>
-                  <span className="font-mono text-[11px] text-slate-400">
-                    Placeholder links editable in data.ts
-                  </span>
                 </div>
               </div>
             </motion.div>
@@ -421,30 +433,50 @@ function ProjectTiltCard({
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-black/10 pt-4 dark:border-white/10">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                   <a
-                    href={project.githubUrl}
+                    href={project.githubUrl || '#repo-pending'}
+                    target={project.githubUrl ? '_blank' : undefined}
+                    rel={project.githubUrl ? 'noopener noreferrer' : undefined}
                     onClick={(e) => onLinkClick(e, project, 'GitHub')}
-                    aria-label={`${project.title} GitHub repository placeholder`}
+                    aria-label={
+                      project.githubUrl
+                        ? `Open ${project.title} GitHub repository`
+                        : `${project.title} GitHub repository pending`
+                    }
                     data-cursor="Open"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-[#0E0E14] dark:text-slate-300 dark:hover:text-white"
+                    className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors ${
+                      project.githubUrl
+                        ? 'text-slate-700 hover:text-[#5b8cff] dark:text-slate-200 dark:hover:text-[#22d3ee]'
+                        : 'text-slate-400 dark:text-slate-500'
+                    }`}
                   >
                     <Github className="h-3.5 w-3.5" />
-                    Code
+                    {project.githubUrl ? 'GitHub' : 'Private'}
                   </a>
-                  <a
-                    href={project.liveUrl}
-                    onClick={(e) => onLinkClick(e, project, 'Live')}
-                    aria-label={`${project.title} Live demo placeholder`}
-                    data-cursor="Open"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-violet-600 transition-colors hover:text-cyan-500 dark:text-cyan-300 dark:hover:text-cyan-200"
-                  >
-                    Live
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => onLinkClick(e, project, 'Live')}
+                      aria-label={`Open ${project.title} live site`}
+                      data-cursor="Open"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#5b8cff] transition-colors hover:text-[#22d3ee]"
+                    >
+                      Live
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ) : null}
                 </div>
-                <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">
-                  Link placeholder
+
+                <span className="font-mono text-[10px] text-slate-400 dark:text-[#6d748a]">
+                  {project.liveUrl
+                    ? 'Live + Verified'
+                    : project.githubUrl
+                      ? 'Repo Linked'
+                      : 'Client Product'}
                 </span>
               </div>
             </div>
@@ -537,22 +569,33 @@ function ProjectListView({
             </div>
             <div className="flex items-center gap-3">
               <a
-                href={project.githubUrl}
+                href={project.githubUrl || '#repo-pending'}
+                target={project.githubUrl ? '_blank' : undefined}
+                rel={project.githubUrl ? 'noopener noreferrer' : undefined}
                 onClick={(e) => onLinkClick(e, project, 'GitHub')}
                 data-cursor="Open"
-                className="text-xs font-medium text-slate-600 hover:text-[#0E0E14] dark:text-slate-300 dark:hover:text-white"
+                className={`inline-flex items-center gap-1.5 text-xs font-medium ${
+                  project.githubUrl
+                    ? 'text-slate-700 hover:text-[#5b8cff] dark:text-slate-200 dark:hover:text-[#22d3ee]'
+                    : 'text-slate-400 dark:text-slate-500'
+                }`}
               >
-                GitHub
+                <Github className="h-3.5 w-3.5" />
+                {project.githubUrl ? 'GitHub' : 'Private'}
               </a>
-              <a
-                href={project.liveUrl}
-                onClick={(e) => onLinkClick(e, project, 'Live')}
-                data-cursor="Open"
-                className="inline-flex items-center gap-1 text-xs font-medium text-violet-600 dark:text-cyan-300"
-              >
-                Live
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => onLinkClick(e, project, 'Live')}
+                  data-cursor="Open"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#5b8cff] hover:text-[#22d3ee]"
+                >
+                  Live
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              ) : null}
             </div>
           </div>
         </div>
