@@ -324,6 +324,7 @@ export const PROJECTS: ProjectItem[] = [
     previewImage: '/previews/smart-school.svg',
     githubUrl:
       'https://github.com/LakshmisrujanaMajeti/Smart-school-management-system',
+    liveUrl: 'https://smartsch.netlify.app/',
   },
   {
     id: 'civil-supplies',
@@ -385,7 +386,7 @@ export const PROJECTS: ProjectItem[] = [
       'Online assessment and recruitment examination portal supporting candidate registration, timed exams, automatic evaluation, and result management.',
     tech: ['React.js', 'FastAPI', 'MySQL'],
     previewImage: '/previews/recruitment-exam.svg',
-    liveUrl: 'https://contest.cognitoinsights.tech/',
+    liveUrl: 'https://contest.quantexintelsystems.com/',
   },
 ];
 
