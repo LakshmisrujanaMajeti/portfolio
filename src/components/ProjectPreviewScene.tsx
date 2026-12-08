@@ -11,6 +11,7 @@ import {
   Radio,
   ShieldCheck,
   Sparkles,
+  Stethoscope,
   Tv,
   Wallet,
 } from 'lucide-react';
@@ -410,6 +411,52 @@ function renderScene(id: string) {
             <span className="mt-1.5 font-mono text-[8.5px] text-[#dfe7ff]">
               VERIFIED
             </span>
+          </div>
+        </div>
+      );
+
+    case 'opd-hospital':
+      return (
+        <div className="w-full max-w-[355px] space-y-2.5">
+          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0d1220]/95 px-3 py-2.5">
+            <div className="flex items-center gap-2">
+              <Stethoscope className="h-4 w-4 text-[#22d3ee]" />
+              <span className="text-[11px] font-semibold text-[#e9edf7]">
+                OPD Triage &amp; Clinical Flow
+              </span>
+            </div>
+            <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 font-mono text-[8px] font-medium text-[#5ee9b5]">
+              FASTAPI
+            </span>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { label: 'Visits & Queue', tag: 'Triage' },
+              { label: 'Rx · Lab · Pharm', tag: 'Orders' },
+              { label: 'PDF Booklet', tag: 'Billing' },
+            ].map((mod, idx) => (
+              <div
+                key={mod.label}
+                className={`rounded-xl border p-2.5 transition-transform duration-300 group-hover:-translate-y-0.5 ${
+                  idx === 0
+                    ? 'border-[#5b8cff]/45 bg-[#5b8cff]/10'
+                    : 'border-white/10 bg-[#0b101d]/90'
+                }`}
+              >
+                <span className="block font-mono text-[8px] uppercase text-[#22d3ee]">
+                  {mod.tag}
+                </span>
+                <p className="mt-1.5 text-[10px] font-medium text-[#e9edf7]">
+                  {mod.label}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 font-mono text-[8.5px] text-[#99a1b6]">
+            <span>Patient Portal · Audit</span>
+            <span className="text-[#a5c0ff]">Supabase / PostgreSQL</span>
           </div>
         </div>
       );

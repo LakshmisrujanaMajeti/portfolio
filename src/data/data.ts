@@ -210,8 +210,9 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Digital Wallet: student ID transactions and payments',
       'Online Attendance Management System (React.js, FastAPI, MySQL)',
       'Recruitment Examination Portal (React.js, FastAPI, MySQL)',
+      'OPD Hospital Management System: Outpatient clinical platform with patient registration, visit queue & triage, prescriptions, lab/pharmacy orders, billing, PDF booklet generation, and patient portal (FastAPI, PostgreSQL, Supabase)',
     ],
-    stack: ['React.js', 'FastAPI', 'Node.js', 'MySQL', 'MongoDB'],
+    stack: ['React.js', 'FastAPI', 'Node.js', 'MySQL', 'PostgreSQL', 'MongoDB', 'Supabase'],
   },
   {
     id: 'infosys',
@@ -387,6 +388,17 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['React.js', 'FastAPI', 'MySQL'],
     previewImage: '/previews/recruitment-exam.svg',
     liveUrl: 'https://contest.quantexintelsystems.com/',
+  },
+  {
+    id: 'opd-hospital',
+    title: 'OPD Hospital Management System',
+    category: 'Full-Stack',
+    scope: 'Quantex Product',
+    description:
+      'Outpatient hospital management platform covering patient registration, visit queue & triage, clinical records, prescriptions, lab & pharmacy orders, billing, PDF booklet generation, and patient portal.',
+    tech: ['FastAPI', 'PostgreSQL', 'Supabase', 'Mobile & Web'],
+    previewImage: '/previews/opd-hospital.svg',
+    githubUrl: 'https://github.com/LakshmisrujanaMajeti/doctor',
   },
 ];
 
